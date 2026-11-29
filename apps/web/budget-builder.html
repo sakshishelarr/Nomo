@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meal Budget Builder | nomo</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,900;1,9..144,600&family=Nunito:wght@400;600;800&family=Cormorant+Garamond:wght@500;600&family=DM+Serif+Display&family=Jost:wght@300;400;500&family=Lora:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+/* Project 3 (Group 9) - M2 Budget Builder page styles. Scoped to .bb-* so inherited pages are untouched. */
+.bb-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px;align-items:start}
+.bb-form{display:grid;gap:16px}
+.bb-form .veg-toggle{margin:0}
+.bb-buttons{display:flex;gap:10px;flex-wrap:wrap}
+.bb-help{color:var(--mut);font-size:.85rem;margin-top:4px}
+.bb-result h3{font-size:1.7rem;margin:6px 0 14px}
+.bb-items{list-style:none;padding:0;margin:0 0 12px;border-top:1px solid var(--line)}
+.bb-item{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.bb-item-name{font-weight:600}
+.bb-veg-tag{display:inline-grid;place-items:center;width:18px;height:18px;margin-left:6px;border-radius:50%;background:var(--green);color:#fff;font-size:.62rem;font-weight:800;vertical-align:2px}
+.bb-remaining span:last-child{color:var(--green);font-weight:800}
+.bb-note,.bb-hint{color:var(--mut);font-size:.86rem;margin:12px 0}
+.bb-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.bb-actions a.btn{text-decoration:none;display:inline-block}
+.bb-placeholder{color:var(--mut);text-align:center;padding:36px 12px}
+.bb-placeholder b{display:block;font-size:2rem;margin-bottom:6px}
+.bb-empty h3{font-size:1.6rem;margin:6px 0 8px}
+.bb-new{display:inline-block;margin-bottom:8px}
+@media (max-width:760px){.bb-layout{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav>
+ <a class="logo" href="index.html">nomo<i>.</i></a>
+ <div class="links"><a href="explore.html">Explore</a><a href="passport.html">Passport</a><a href="community.html">Community</a></div>
+ <div class="right">
+  <a class="ib" id="cb" href="cart.html" aria-label="Open cart" style="position:relative;text-decoration:none">🛒<span class="bdg" id="cn" style="display:none">0</span></a>
+  <button class="ib" id="th" aria-label="Toggle light or dark theme">🌙</button>
+  <button class="ib" id="ub" aria-label="Account menu" aria-haspopup="true">👤</button>
+  <div class="menu" id="um"></div>
+ </div>
+</nav>
+
+<main>
+<div class="view" id="v-budget">
+ <header class="exh gin">
+  <span class="cart-kicker bb-new">NEW IN PROJECT 3</span>
+  <h2 class="t">Meal Budget Builder.</h2>
+  <p class="sub">Pick a restaurant and tell us what you want to spend. We build a meal from its real menu that never goes over your budget, and show exactly what is left.</p>
+ </header>
+ <div class="bb-layout">
+  <form class="card bb-form" id="bb-form" novalidate aria-label="Build a meal within a budget">
+   <div>
+    <label for="bb-restaurant">Restaurant</label>
+    <select id="bb-restaurant" name="restaurant"></select>
+   </div>
+   <div>
+    <label for="bb-budget">Budget (USD)</label>
+    <input id="bb-budget" name="budget" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 30 or 24.50" aria-describedby="bb-budget-help bb-error">
+    <p class="bb-help" id="bb-budget-help">Compared against menu prices, before tax, service fee and tip.</p>
+   </div>
+   <label class="veg-toggle" for="bb-veg"><input type="checkbox" id="bb-veg" name="veg"> <span>Vegetarian dishes only</span></label>
+   <p class="err" id="bb-error" role="alert"></p>
+   <div class="bb-buttons">
+    <button class="btn" type="submit" id="bb-generate">Build my meal</button>
+    <button class="btn o" type="button" id="bb-reset">Reset</button>
+   </div>
+  </form>
+  <section class="card bb-result" aria-live="polite" aria-label="Meal result">
+   <div id="bb-result" hidden></div>
+   <div class="bb-placeholder" id="bb-placeholder"><b aria-hidden="true">🧾</b>Your meal will appear here.</div>
+  </section>
+ </div>
+</div>
+</main>
+<footer class="ft"><div class="fw">
+ <div><a class="logo" href="index.html">nomo<i>.</i></a><p>nomo is a product in active development. We keep improving it, and new updates will be released regularly.</p></div>
+ <div><b>Explore nomo</b><a href="index.html">About nomo</a><a href="explore.html">Explore</a><a href="passport.html">Passport</a><a href="community.html">Community</a></div>
+ <div><b>Your account</b><button class="fl" data-f="in">Customer login</button><button class="fl" data-f="rest">For restaurants</button><a href="profile.html">Settings</a></div>
+</div><div class="fb"><span>© 2026 nomo. All rights reserved.</span><span>Made with appetite in Raleigh, NC</span></div></footer>
+
+<dialog id="ad"><div class="tabs" id="rl"><button class="chip on" data-role="c">🍽️ Customer</button><button class="chip" data-role="r">🏪 Restaurant</button></div><div class="tabs" id="mt"><button class="chip on" data-m="in">Log in</button><button class="chip" data-m="up">Sign up</button></div>
+ <div class="f2" id="af"></div><p class="err" id="ae" role="alert"></p>
+ <div style="display:flex;gap:10px"><button class="btn" id="as">Log in</button><button class="btn o" id="ax">Cancel</button></div></dialog>
+<div class="toast" id="ts" role="status"></div>
+
+<script src="js/app.js"></script>
+<script src="js/p3/budget-builder.js"></script>
+<script>NomoBudgetBuilder.mount();</script>
+</body>
+</html>

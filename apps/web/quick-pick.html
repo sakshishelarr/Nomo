@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quick Pick | nomo</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,900;1,9..144,600&family=Nunito:wght@400;600;800&family=Cormorant+Garamond:wght@500;600&family=DM+Serif+Display&family=Jost:wght@300;400;500&family=Lora:wght@500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+.quick-pick-shell{
+  max-width:900px;
+  margin:0 auto;
+  padding:48px 20px 80px;
+}
+
+.quick-pick-intro{
+  text-align:center;
+  margin-bottom:30px;
+}
+
+.quick-pick-intro h1{
+  font-family:Fraunces,serif;
+  font-size:clamp(2.4rem,6vw,4.5rem);
+  margin:0 0 10px;
+}
+
+.quick-pick-intro p{
+  max-width:650px;
+  margin:0 auto;
+  opacity:.75;
+  line-height:1.6;
+}
+
+.quick-pick-card{
+  background:var(--card,#fff);
+  border:1px solid var(--line,#ddd);
+  border-radius:24px;
+  padding:28px;
+  box-shadow:0 18px 45px rgba(0,0,0,.07);
+}
+
+.quick-pick-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px;
+}
+
+.quick-pick-field{
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+}
+
+.quick-pick-field label,
+.quick-pick-check legend{
+  font-weight:800;
+}
+
+.quick-pick-field select{
+  width:100%;
+  padding:13px;
+  border:1px solid var(--line,#ccc);
+  border-radius:10px;
+  background:var(--card,#fff);
+  color:var(--ink,#222);
+  font:inherit;
+}
+
+.quick-pick-check{
+  border:1px solid var(--line,#ddd);
+  border-radius:12px;
+  padding:14px;
+  margin:0;
+}
+
+.quick-pick-check label{
+  display:flex;
+  gap:8px;
+  align-items:center;
+}
+
+.quick-pick-actions{
+  display:flex;
+  gap:10px;
+  margin-top:22px;
+}
+
+.quick-pick-result{
+  margin-top:28px;
+  border-top:1px solid var(--line,#ddd);
+  padding-top:24px;
+}
+
+.quick-pick-result h2{
+  margin-bottom:5px;
+  font-family:Fraunces,serif;
+  font-size:2rem;
+}
+
+.quick-pick-meta{
+  opacity:.7;
+  margin-bottom:18px;
+}
+
+.quick-pick-reasons{
+  padding-left:0;
+  list-style:none;
+  display:grid;
+  gap:8px;
+}
+
+.quick-pick-reasons li::before{
+  content:"✓ ";
+  font-weight:900;
+}
+
+.quick-pick-empty{
+  margin-top:24px;
+  padding:18px;
+  border-radius:12px;
+  background:rgba(160,50,60,.08);
+}
+
+@media(max-width:650px){
+  .quick-pick-grid{
+    grid-template-columns:1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <a class="logo" href="index.html">nomo<i>.</i></a>
+
+  <div class="links">
+    <a href="explore.html">Explore</a>
+    <a href="quick-pick.html" class="on">Quick Pick</a>
+    <a href="passport.html">Passport</a>
+    <a href="community.html">Community</a>
+  </div>
+
+  <div class="right">
+    <a class="ib" id="cb" href="cart.html" aria-label="Open cart"
+       style="position:relative;text-decoration:none">
+      🛒
+      <span class="bdg" id="cn" style="display:none">0</span>
+    </a>
+
+    <button class="ib" id="th" aria-label="Toggle light or dark theme">🌙</button>
+
+    <button class="ib" id="ub" aria-label="Account menu"
+            aria-haspopup="true">👤</button>
+
+    <div class="menu" id="um"></div>
+  </div>
+</nav>
+
+
+<main class="quick-pick-shell">
+
+<section class="quick-pick-intro">
+  <p>PROJECT 3 · EXPLAINABLE DISCOVERY</p>
+  <h1>Can't decide? Let nomo pick.</h1>
+  <p>
+    Tell us what matters right now. Quick Pick chooses one restaurant
+    from nomo's existing discovery data and tells you exactly why it fits.
+  </p>
+</section>
+
+
+<section class="quick-pick-card">
+
+<form id="qp-form">
+
+<div class="quick-pick-grid">
+
+  <div class="quick-pick-field">
+    <label for="qp-city">City</label>
+    <select id="qp-city" name="city">
+      <option value="all">Any city</option>
+    </select>
+  </div>
+
+
+  <div class="quick-pick-field">
+    <label for="qp-cuisine">Cuisine</label>
+    <select id="qp-cuisine" name="cuisine">
+      <option value="all">Any cuisine</option>
+    </select>
+  </div>
+
+
+  <fieldset class="quick-pick-check">
+    <legend>Diet</legend>
+
+    <label>
+      <input type="checkbox" id="qp-vegetarian">
+      Must have vegetarian options
+    </label>
+  </fieldset>
+
+
+  <div class="quick-pick-field">
+    <label for="qp-priority">What matters most?</label>
+
+    <select id="qp-priority">
+      <option value="rating">Top rated</option>
+      <option value="budget">Budget friendly</option>
+    </select>
+  </div>
+
+</div>
+
+
+<div class="quick-pick-actions">
+  <button type="submit" class="btn" id="qp-pick">
+    Pick for me
+  </button>
+
+  <button type="button" class="btn o" id="qp-reset">
+    Reset
+  </button>
+</div>
+
+</form>
+
+
+<div id="qp-empty" class="quick-pick-empty" hidden role="status">
+  No restaurant matches all of those choices. Try changing a filter.
+</div>
+
+
+<article id="qp-result" class="quick-pick-result" hidden aria-live="polite">
+
+  <small>YOUR QUICK PICK</small>
+
+  <h2 id="qp-name"></h2>
+
+  <p class="quick-pick-meta" id="qp-meta"></p>
+
+  <h3>Why this pick?</h3>
+
+  <ul class="quick-pick-reasons" id="qp-reasons"></ul>
+
+  <a class="btn" id="qp-menu" href="#">
+    See the menu →
+  </a>
+
+</article>
+
+</section>
+
+</main>
+
+
+<footer class="ft">
+<div class="fw">
+
+<div>
+  <a class="logo" href="index.html">nomo<i>.</i></a>
+  <p>
+    nomo is a product in active development.
+    We keep improving it, and new updates will be released regularly.
+  </p>
+</div>
+
+<div>
+  <b>Explore nomo</b>
+  <a href="index.html">About nomo</a>
+  <a href="explore.html">Explore</a>
+  <a href="quick-pick.html">Quick Pick</a>
+  <a href="passport.html">Passport</a>
+  <a href="community.html">Community</a>
+</div>
+
+<div>
+  <b>Your account</b>
+  <button class="fl" data-f="in">Customer login</button>
+  <button class="fl" data-f="rest">For restaurants</button>
+  <a href="profile.html">Settings</a>
+</div>
+
+</div>
+
+<div class="fb">
+  <span>© 2026 nomo. All rights reserved.</span>
+  <span>Made with appetite in Raleigh, NC</span>
+</div>
+
+</footer>
+
+
+<dialog id="ad">
+
+<div class="tabs" id="rl">
+  <button class="chip on" data-role="c">🍽️ Customer</button>
+  <button class="chip" data-role="r">🏪 Restaurant</button>
+</div>
+
+<div class="tabs" id="mt">
+  <button class="chip on" data-m="in">Log in</button>
+  <button class="chip" data-m="up">Sign up</button>
+</div>
+
+<div class="f2" id="af"></div>
+
+<p class="err" id="ae" role="alert"></p>
+
+<div style="display:flex;gap:10px">
+  <button class="btn" id="as">Log in</button>
+  <button class="btn o" id="ax">Cancel</button>
+</div>
+
+</dialog>
+
+<div class="toast" id="ts" role="status"></div>
+
+
+<script src="js/app.js"></script>
+<script src="js/p3/quick-pick.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Vault | nomo</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,900;1,9..144,600&family=Nunito:wght@400;600;800&family=Cormorant+Garamond:wght@500;600&family=DM+Serif+Display&family=Jost:wght@300;400;500&family=Lora:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+.dv-title{font-size:clamp(2.2rem,5vw,3.6rem);font-weight:900;letter-spacing:-.03em;margin:6px 0 8px}
+.dv-sub{color:var(--mut);max-width:60ch;margin-bottom:24px}
+.dv-card{margin:0 0 18px;display:grid;gap:12px;max-width:760px}
+.dv-card h2{font-size:1.35rem}
+.dv-card>.btn{justify-self:start}
+.dv-label{font-weight:700}
+.dv-actions{display:flex;gap:10px;flex-wrap:wrap}
+#dv-preview-list{margin:0 0 8px 20px}
+#dv-status{max-width:760px;font-weight:700;min-height:1.5em}
+#dv-status.ok{color:var(--green,#2e7d32)}
+#dv-status.bad{color:var(--red,#c62828)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="ink" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".04 .07" numOctaves="2" seed="8" result="m"/><feColorMatrix in="m" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2.4 0 0 0 -.25" result="mm"/><feComposite in="d" in2="mm" operator="in"/></filter></defs></svg>
+<nav>
+ <a class="logo" href="index.html">nomo<i>.</i></a>
+ <div class="links"><a href="explore.html">Explore</a><a href="passport.html">Passport</a><a href="community.html">Community</a></div>
+ <div class="right">
+  <a class="ib" id="cb" href="cart.html" aria-label="Open cart" style="position:relative;text-decoration:none">🛒<span class="bdg" id="cn" style="display:none">0</span></a>
+  <button class="ib" id="th" aria-label="Toggle light or dark theme">🌙</button>
+  <button class="ib" id="ub" aria-label="Account menu" aria-haspopup="true">👤</button>
+  <div class="menu" id="um"></div>
+ </div>
+</nav>
+
+<main>
+<div class="view" id="v-vault">
+ <p class="community-kicker">NEW IN PROJECT 3</p>
+ <h1 class="dv-title">NOMO Data Vault</h1>
+ <p class="dv-sub">Back up, preview, restore or safely clear the NOMO data saved in this browser. Only NOMO's own data is ever touched.</p>
+
+ <section class="card dv-card" aria-labelledby="dv-export-h">
+  <h2 id="dv-export-h">1. Export a backup</h2>
+  <p>Downloads <code>nomo-backup.json</code> with your accounts, reservations, cart, posts and theme.</p>
+  <button class="btn" id="dv-export">Export backup</button>
+ </section>
+
+ <section class="card dv-card" aria-labelledby="dv-import-h">
+  <h2 id="dv-import-h">2. Import and restore</h2>
+  <p>Choose a backup file. Nothing changes until you confirm the restore.</p>
+  <label for="dv-file" class="dv-label">Backup file</label>
+  <input type="file" id="dv-file" accept=".json,application/json">
+  <div id="dv-preview" hidden>
+   <h3>Preview</h3>
+   <p id="dv-preview-summary"></p>
+   <ul id="dv-preview-list"></ul>
+   <div class="dv-actions">
+    <button class="btn" id="dv-restore">Confirm restore</button>
+    <button class="btn o" id="dv-cancel">Cancel</button>
+   </div>
+  </div>
+ </section>
+
+ <section class="card dv-card" aria-labelledby="dv-clear-h">
+  <h2 id="dv-clear-h">3. Clear NOMO data</h2>
+  <p>Removes NOMO data from this browser. Other websites' data is not affected.</p>
+  <button class="btn o" id="dv-clear">Clear NOMO data</button>
+  <div id="dv-clear-confirm" hidden>
+   <p><b>Are you sure?</b> This logs you out and empties your cart, reservations and accounts on this browser.</p>
+   <div class="dv-actions">
+    <button class="btn" id="dv-clear-yes">Yes, clear NOMO data</button>
+    <button class="btn o" id="dv-clear-no">Keep my data</button>
+   </div>
+  </div>
+ </section>
+
+ <p id="dv-status" role="status" aria-live="polite"></p>
+</div>
+</main>
+<footer class="ft"><div class="fw">
+ <div><a class="logo" href="index.html">nomo<i>.</i></a><p>nomo is a product in active development. We keep improving it, and new updates will be released regularly.</p></div>
+ <div><b>Explore nomo</b><a href="index.html">About nomo</a><a href="explore.html">Explore</a><a href="passport.html">Passport</a><a href="community.html">Community</a></div>
+ <div><b>Your account</b><button class="fl" data-f="in">Customer login</button><button class="fl" data-f="rest">For restaurants</button><a href="profile.html">Settings</a></div>
+</div><div class="fb"><span>© 2026 nomo. All rights reserved.</span><span>Made with appetite in Raleigh, NC</span></div></footer>
+
+<dialog id="ad"><div class="tabs" id="rl"><button class="chip on" data-role="c">🍽️ Customer</button><button class="chip" data-role="r">🏪 Restaurant</button></div><div class="tabs" id="mt"><button class="chip on" data-m="in">Log in</button><button class="chip" data-m="up">Sign up</button></div>
+ <div class="f2" id="af"></div><p class="err" id="ae" role="alert"></p>
+ <div style="display:flex;gap:10px"><button class="btn" id="as">Log in</button><button class="btn o" id="ax">Cancel</button></div></dialog>
+<div class="toast" id="ts" role="status"></div>
+
+<script src="js/app.js"></script>
+<script src="js/p3/data-vault.js"></script>
+</body>
+</html>

@@ -162,8 +162,8 @@
           '<li class="gp-diner" data-gp-index="' + i + '">' +
           '<span class="gp-diner-name">Diner ' + (i + 1) + "</span>" +
           '<label class="gp-field"><span>Cuisine</span><select class="gp-cuisine" aria-label="Diner ' + (i + 1) + ' cuisine">' + opts + "</select></label>" +
-          '<label class="gp-check"><input type="checkbox" class="gp-veg"' + (d.veg ? " checked" : "") + ' aria-label="Diner ' + (i + 1) + ' vegetarian only"> Vegetarian only</label>' +
-          '<button type="button" class="gp-remove" aria-label="Remove diner ' + (i + 1) + '"' + (state.diners.length <= MIN_DINERS ? " disabled" : "") + ">Remove</button>" +
+          '<label class="veg-toggle gp-check"><input type="checkbox" class="gp-veg"' + (d.veg ? " checked" : "") + ' aria-label="Diner ' + (i + 1) + ' vegetarian only"> <span>Vegetarian only</span></label>' +
+          '<button type="button" class="btn o gp-remove" aria-label="Remove diner ' + (i + 1) + '"' + (state.diners.length <= MIN_DINERS ? " disabled" : "") + ">Remove</button>" +
           "</li>"
         );
       })
@@ -186,7 +186,7 @@
       const vegParam = result.vegDiners > 0 ? "&veg=1" : "";
       resultEl.dataset.state = "winner";
       resultEl.innerHTML =
-        '<p class="gp-kicker">Your group\'s pick</p>' +
+        '<p class="cart-kicker">Your group\'s pick</p>' +
         '<h2 id="gp-winner-name">' + esc(r.n) + "</h2>" +
         '<p class="gp-meta">' + esc(r.c) + " &middot; " + esc(r.a) + ", " + esc(r.city) + " &middot; " + esc(r.p) + " &middot; &#9733; " + esc(r.s) + "</p>" +
         "<h3>Why this works</h3><ul id=\"gp-reasons\">" +
@@ -208,7 +208,7 @@
         ? "No restaurant in " + where + " meets the group's hard constraints" + (result.vegDiners ? " (at least one diner is vegetarian-only)" : "") + "."
         : "No restaurant in " + where + " serves any cuisine the group asked for (" + wanted + ").";
     resultEl.innerHTML =
-      '<p class="gp-kicker">No consensus</p>' +
+      '<p class="cart-kicker">No consensus</p>' +
       '<h2 id="gp-conflict-title">No restaurant works for everyone</h2>' +
       '<p id="gp-conflict-message">' + esc(message) + "</p>" +
       "<h3>Every diner counted</h3><ul id=\"gp-breakdown\">" +

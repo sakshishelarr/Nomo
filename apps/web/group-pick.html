@@ -1,91 +1,86 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Group dining consensus | nomo</title>
-<!-- Optional: to match the inherited look exactly, copy the <link rel="stylesheet"> line(s) from explore.html's <head> here. -->
+<title>Group Dining Consensus | nomo</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,900;1,9..144,600&family=Nunito:wght@400;600;800&family=Cormorant+Garamond:wght@500;600&family=DM+Serif+Display&family=Jost:wght@300;400;500&family=Lora:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
 <style>
-:root{--bg:#f5f1e9;--ink:#302620;--soft:#e9e0d4;--acc:#9c5b3f;--card:#fffdf8;--line:#d9cdbd;--btn-ink:#fffdf8}
-:root[data-theme="dark"]{--bg:#171514;--ink:#f0e9e2;--soft:#29211f;--acc:#d28d70;--card:#211b19;--line:#3a312d;--btn-ink:#211b19}
-*{box-sizing:border-box}
-[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.55}
-a{color:var(--acc)}
-.gp-nav{display:flex;align-items:center;gap:16px;padding:14px 24px;border-bottom:1px solid var(--line);font-family:system-ui,sans-serif}
-.gp-logo{font-size:1.4rem;font-weight:700;text-decoration:none;color:var(--ink)}
-.gp-nav nav{display:flex;gap:16px;margin-right:auto}
-.gp-nav button{background:none;border:1px solid var(--line);border-radius:8px;padding:6px 10px;color:var(--ink);cursor:pointer}
-#um{position:absolute;right:24px;top:56px;display:none;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;z-index:5}
-#um.open{display:block}
-#cn{display:none}
-.gp-wrap{max-width:820px;margin:0 auto;padding:32px 20px 64px}
-.gp-wrap h1{font-size:2.4rem;line-height:1.15;margin:4px 0 8px}
-.gp-wrap h2{margin:0 0 8px}
-.gp-wrap h3{margin:20px 0 6px;font-size:1.05rem}
-.gp-kicker{margin:0;font-family:system-ui,sans-serif;font-size:.85rem;color:var(--acc);font-weight:600}
-.gp-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin-top:22px}
-.gp-city-row,.gp-diners-head{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
-.gp-diners{list-style:none;margin:12px 0;padding:0;display:grid;gap:10px}
-.gp-diner{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--soft);border-radius:10px;padding:10px 14px}
-.gp-diner-name{font-weight:700;min-width:64px}
-.gp-field{display:flex;align-items:center;gap:8px;font-family:system-ui,sans-serif}
-.gp-check{font-family:system-ui,sans-serif;display:flex;align-items:center;gap:6px}
+/* Project 3 (Group 9) - M4 Group Dining Consensus page styles. Scoped to .gp-* so inherited pages are untouched. */
+.gp-layout{display:grid;gap:22px;max-width:860px}
+.gp-card{display:grid;gap:16px}
+.gp-city-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.gp-city-row select{min-width:200px}
+.gp-diners-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.gp-diners-head h3{margin:0;font-size:1.5rem}
+#gp-count{color:var(--mut);font-size:.9rem}
+.gp-diners{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.gp-diner{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 14px;border:1px solid var(--line);border-radius:12px}
+.gp-diner-name{font-weight:800;min-width:64px}
+.gp-field{display:flex;align-items:center;gap:8px;margin:0}
+.gp-diner .veg-toggle{margin:0}
 .gp-remove{margin-left:auto}
-select{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
-.gp-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
-.gp-wrap button{font:inherit;font-family:system-ui,sans-serif;padding:9px 16px;border-radius:999px;border:1px solid var(--acc);background:transparent;color:var(--acc);cursor:pointer}
-.gp-wrap button.gp-primary{background:var(--acc);color:var(--btn-ink)}
-.gp-wrap button:disabled{opacity:.4;cursor:not-allowed}
-:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.gp-meta{margin:0;color:var(--ink);opacity:.8}
-#gp-result[data-state="conflict"]{border-color:var(--acc)}
+.gp-actions{display:flex;gap:10px;flex-wrap:wrap}
+.gp-actions button:disabled,.gp-remove:disabled{opacity:.4;cursor:not-allowed}
+#gp-result h2{font-size:1.9rem;margin:6px 0 4px}
+#gp-result h3{font-size:1.15rem;margin:18px 0 6px}
 #gp-result ul,#gp-result ol{margin:0;padding-left:22px}
-.gp-link{font-family:system-ui,sans-serif;font-weight:600}
-@media(max-width:560px){.gp-remove{margin-left:0}}
+.gp-meta{color:var(--mut);margin:0}
+.gp-link{font-weight:800}
+@media (max-width:560px){.gp-remove{margin-left:0}}
 </style>
 </head>
 <body>
-<!-- These ids (th, ub, um, cn, and the hidden dialog) are required: js/app.js looks them up when it loads. -->
-<header class="gp-nav">
-  <a class="gp-logo" href="index.html">nomo.</a>
-  <nav aria-label="Main"><a href="explore.html">Explore</a><a href="index.html#p3">Project 3</a><a href="cart.html">Cart</a><a href="passport.html">Passport</a><a href="community.html">Community</a></nav>
-  <span id="cn"></span>
-  <button id="th" type="button" aria-label="Toggle theme">🌙</button>
-  <button id="ub" type="button">Account</button>
-  <div id="um"></div>
-</header>
+<nav>
+ <a class="logo" href="index.html">nomo<i>.</i></a>
+ <div class="links"><a href="explore.html">Explore</a><a href="index.html#p3" class="on">Project 3</a><a href="passport.html">Passport</a><a href="community.html">Community</a></div>
+ <div class="right">
+  <a class="ib" id="cb" href="cart.html" aria-label="Open cart" style="position:relative;text-decoration:none">&#128722;<span class="bdg" id="cn" style="display:none">0</span></a>
+  <button class="ib" id="th" aria-label="Toggle light or dark theme">&#127769;</button>
+  <button class="ib" id="ub" aria-label="Account menu" aria-haspopup="true">&#128100;</button>
+  <div class="menu" id="um"></div>
+ </div>
+</nav>
 
-<main class="gp-wrap">
-  <p class="gp-kicker">New in Project 3</p>
-  <h1>Group dining consensus</h1>
-  <p>Two to four people, one restaurant. Pick a shared city, tell us each person's cuisine, and mark anyone who is vegetarian-only. We rank the restaurants and explain the winner.</p>
-
-  <section class="gp-card" aria-labelledby="gp-setup">
-    <div class="gp-city-row">
-      <label for="gp-city"><b>Shared city</b></label>
-      <select id="gp-city"></select>
-    </div>
-    <div class="gp-diners-head" style="margin-top:18px">
-      <h2 id="gp-setup">Diners</h2>
-      <span id="gp-count" aria-live="polite"></span>
-    </div>
-    <ul id="gp-diners" class="gp-diners"></ul>
-    <div class="gp-actions">
-      <button id="gp-add" type="button">Add diner</button>
-      <button id="gp-pick" type="button" class="gp-primary">Find our restaurant</button>
-      <button id="gp-reset" type="button">Reset</button>
-    </div>
+<main>
+<div class="view" id="v-group">
+ <header class="exh gin">
+  <span class="cart-kicker">NEW IN PROJECT 3</span>
+  <h2 class="t">Group dining consensus.</h2>
+  <p class="sub">Two to four people, one restaurant. Pick a shared city, tell us each person's cuisine, and mark anyone who is vegetarian-only. We rank the restaurants and explain the winner.</p>
+ </header>
+ <div class="gp-layout">
+  <section class="card gp-card" aria-label="Group setup">
+   <div class="gp-city-row">
+    <label for="gp-city">Shared city</label>
+    <select id="gp-city"></select>
+   </div>
+   <div class="gp-diners-head">
+    <h3>Diners</h3>
+    <span id="gp-count" aria-live="polite"></span>
+   </div>
+   <ul id="gp-diners" class="gp-diners"></ul>
+   <div class="gp-actions">
+    <button class="btn o" type="button" id="gp-add">Add diner</button>
+    <button class="btn" type="button" id="gp-pick">Find our restaurant</button>
+    <button class="btn o" type="button" id="gp-reset">Reset</button>
+   </div>
   </section>
-
-  <section id="gp-result" class="gp-card" aria-live="polite" hidden></section>
+  <section class="card" id="gp-result" aria-live="polite" aria-label="Group result" hidden></section>
+ </div>
+</div>
 </main>
+<footer class="ft"><div class="fw">
+ <div><a class="logo" href="index.html">nomo<i>.</i></a><p>nomo is a product in active development. We keep improving it, and new updates will be released regularly.</p></div>
+ <div><b>Explore nomo</b><a href="index.html">About nomo</a><a href="explore.html">Explore</a><a href="passport.html">Passport</a><a href="community.html">Community</a></div>
+ <div><b>Your account</b><button class="fl" data-f="in">Customer login</button><button class="fl" data-f="rest">For restaurants</button><a href="profile.html">Settings</a></div>
+</div><div class="fb"><span>&copy; 2026 nomo. All rights reserved.</span><span>Made with appetite in Raleigh, NC</span></div></footer>
 
-<div id="ts" role="status"></div>
-<dialog id="ad">
-  <div id="rl"></div><div id="mt"></div><p id="ae"></p><div id="af"></div>
-  <button id="as" type="button">Submit</button><button id="ax" type="button">Close</button>
-</dialog>
+<dialog id="ad"><div class="tabs" id="rl"><button class="chip on" data-role="c">&#127869;&#65039; Customer</button><button class="chip" data-role="r">&#127978; Restaurant</button></div><div class="tabs" id="mt"><button class="chip on" data-m="in">Log in</button><button class="chip" data-m="up">Sign up</button></div>
+ <div class="f2" id="af"></div><p class="err" id="ae" role="alert"></p>
+ <div style="display:flex;gap:10px"><button class="btn" id="as">Log in</button><button class="btn o" id="ax">Cancel</button></div></dialog>
+<div class="toast" id="ts" role="status"></div>
 
 <script src="js/app.js"></script>
 <script src="js/p3/group-consensus.js"></script>

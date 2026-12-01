@@ -31,7 +31,7 @@ test.describe("M4 Group Dining Consensus", () => {
     const errors = [];
     page.on("pageerror", (e) => errors.push(e.message));
     await page.goto(PAGE);
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("Group dining consensus");
+    await expect(page.locator("#v-group h2.t")).toContainText("Group dining consensus");
     await expect(page.locator("#gp-pick")).toBeVisible();
     expect(errors).toEqual([]);
   });

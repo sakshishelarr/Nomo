@@ -1,6 +1,6 @@
 # nomo. — Project 3 (CSC 510, Fall 2026, Group 9)
 
-🎬 **[Watch the teaser (under 30 s)](https://drive.google.com/file/d/13Ezl1DI1kg4SwXMgboa2BMbZ7yF6FGQs/view)** · ▶️ **[Feature walkthrough (2.5 min)](https://drive.google.com/file/d/1FkhT-3sDuAL8ib21W7Udi8sacjRI8pTC/view)**
+🎬 **[Watch the teaser](https://drive.google.com/file/d/13Ezl1DI1kg4SwXMgboa2BMbZ7yF6FGQs/view)** · ▶️ **[Feature walkthrough](https://drive.google.com/file/d/1FkhT-3sDuAL8ib21W7Udi8sacjRI8pTC/view)**
 
 **Decide where to eat in one click — alone, on a budget, or as a group.**
 nomo is a gamified restaurant discovery app (Raleigh, Durham, Charlotte, Cary, Chapel Hill). Group 9 inherited it from Group 6's Project 2 and added four new decision and data tools on top, without rewriting the original.

@@ -7,7 +7,7 @@ Project 3 fork:
 https://github.com/sakshishelarr/Nomo
 
 Fork/baseline SHA:
-PASTE_SHA_HERE
+aa55dd27fdcc077fec38906fb1c6a7d2b7125789 (Group 6 `main` HEAD, "DOI Badge Added")
 
 ## Inherited test suite
 
@@ -34,3 +34,6 @@ Result:
 ## Project 3 rule
 
 All 57 inherited tests must remain passing after every Project 3 milestone.
+## After Project 3 (all milestones merged)
+
+`npm test` → 143 tests: 57 inherited (unchanged) + 86 new Group 9 tests.
